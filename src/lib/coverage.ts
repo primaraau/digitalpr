@@ -57,7 +57,7 @@ async function getJson(url: string) {
 }
 
 // No long dashes on the site, including in headlines that arrive with them.
-const tidy = (s: string) => s.replace(/\s*—\s*/g, ' - ').replace(/–/g, '-').trim();
+const tidy = (s: string) => s.replace(/\s*\u2014\s*/g, ' - ').replace(/\u2013/g, '-').trim();
 const httpUrl = (u: unknown) => { try { const x = new URL(String(u)); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
 
 let cached: Promise<Coverage> | null = null;
