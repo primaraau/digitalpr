@@ -47,7 +47,7 @@ const faqSchema = {
       <img class="px px-bolt bob bob--late" src={bolt.src} width="60" height="80" alt="" />
       <img class="px px-heart bob bob--slow bob--late" src={heartBubble.src} width="150" height="140" alt="" />
       <div class="wrap hero-in">
-        <p class="hero-eyebrow">Digital PR, powered by original research</p>
+        <p class="hero-eyebrow">Digital PR, with research by Primara Research</p>
         <h1 class="hero-h">Stories that <span class="hl">land.</span><br />Authority that <span class="hl">lasts.</span></h1>
         <p class="hero-sub">Not stunt surveys. Real research that journalists run, that you publish on your own channels, and that gets your brand cited by <strong>Google</strong> and <strong>ChatGPT</strong>.</p>
         <div class="hero-cta">
@@ -176,7 +176,7 @@ const faqSchema = {
         <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />How it works</p>
         <h2 id="how-h" class="h2">Four steps. <span class="o">No stunts.</span></h2>
         <ol class="steps" role="list">
-          <li><span class="step-n">1</span><h3>We find your story in the data</h3><p>Public datasets, your own numbers, or a survey when it&rsquo;s worth running. Our analysts look for what&rsquo;s genuinely new about your market.</p></li>
+          <li><span class="step-n">1</span><h3>We find your story in the data</h3><p>Public datasets, your own numbers, or a survey when it&rsquo;s worth running. The analysts at Primara Research look for what&rsquo;s genuinely new about your market.</p></li>
           <li><span class="step-n">2</span><h3>We write it and pitch it</h3><p>A release journalists can run, with the charts and the numbers checked. Our media team takes it to the reporters who cover your space.</p></li>
           <li><span class="step-n">3</span><h3>It runs, and it&rsquo;s yours</h3><p>Coverage lands. You get the page for your site, the posts, the charts and the video, ready to use.</p></li>
           <li><span class="step-n">4</span><h3>We show you what landed</h3><p>Every pickup, every link and how often AI search mentions you, in one place. Then we go again.</p></li>
@@ -229,9 +229,11 @@ const faqSchema = {
 
 <style>
   /* Hero */
-  .hero { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) 0 clamp(60px, 8vw, 100px); text-align: center; background: radial-gradient(ellipse at 50% 120%, #FFE7DC 0%, rgba(255,255,255,0) 60%), #fff; }
+  .hero { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) 0 clamp(60px, 8vw, 100px); text-align: center; background: url('../assets/brand/hero-pixels.png') center bottom / 1920px 768px no-repeat, #fff; image-rendering: pixelated; }
+  @media (max-width: 760px) { .hero { background-size: 1280px 512px; } }
+  @media (max-width: 420px) { .hero-eyebrow { font-size: 12px; padding: 6px 10px; } }
   .hero-in { position: relative; z-index: 1; max-width: 1160px; }
-  .hero-eyebrow { display: inline-block; font-family: var(--ui); font-weight: 600; font-size: 14px; background: var(--yellow); padding: 6px 12px; border-radius: 999px; margin-bottom: 26px; }
+  .hero-eyebrow { display: inline-block; white-space: nowrap; font-family: var(--ui); font-weight: 600; font-size: 14px; background: var(--yellow); padding: 6px 12px; border-radius: 999px; margin-bottom: 26px; }
   .hero-h { font-size: clamp(42px, 6.6vw, 88px); font-weight: 600; color: var(--orange); letter-spacing: -0.02em; line-height: 1.02; }
   .hero-h .hl { color: var(--ink); font-weight: 800; }
   .hero-sub { font-size: clamp(18px, 1.8vw, 22px); max-width: 40em; margin: 28px auto 34px; color: var(--slate); }

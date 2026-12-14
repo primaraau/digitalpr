@@ -105,7 +105,7 @@ export const FAQS = [
     a: 'Yes. We supply the research and run the media pitching, and we can hand the data to your agency or brief your SEO team on hosting it. Plenty of our clients run both.',
   },
   {
-    q: 'Who is behind DigitalPR?',
-    a: 'DigitalPR is a Primara Research business. Primara is a Sydney research and data firm: analysts, a mathematician, and a media team that pitches research to Australian journalists every week.',
+    q: 'Who does the research?',
+    a: 'Primara Research, a Sydney research and data firm. Its analysts and mathematician find the story in the data and check every number. Our media team takes it to the journalists who cover your market.',
   },
 ];

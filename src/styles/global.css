@@ -1,5 +1,5 @@
 /* DigitalPR's own look, carried over from the Webflow site: orange, yellow and purple on cream,
-   pixel icons, Urbane display, Martel body, Inter for buttons and labels. */
+   pixel icons, and Urbane throughout (Light for reading, Medium to Heavy for labels and headings). */
 :root {
   --orange: #FE6632;
   --orange-ink: #C8401A; /* orange dark enough for text on white and cream (AA at 18px+) */
@@ -15,8 +15,8 @@
   --line: #E4E2D6;
   --muted: #5A5F6B;
   --display: var(--font-urbane), Arial, sans-serif;
-  --body: var(--font-martel), Georgia, serif;
-  --ui: var(--font-inter), Arial, sans-serif;
+  --body: var(--font-urbane), Arial, sans-serif;
+  --ui: var(--font-urbane), Arial, sans-serif;
   --wrap: 1200px;
   --pad: clamp(20px, 4vw, 40px);
   --radius: 10px;
@@ -25,7 +25,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 90px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--body); font-weight: 400; font-size: 17px; line-height: 1.6; }
+strong, b { font-weight: 600; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }

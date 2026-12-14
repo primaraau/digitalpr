@@ -1,32 +1,46 @@
 ---
-/* The mastheads that have run our clients' research, as an even grid of logo tiles: the best 18
-   (national and capital-city first, lib/mastheads.ts), each logo fitted to the same box. Grows and
-   reorders on its own as new mastheads run stories. No counts: Robert, 14 Dec 2026. */
-import { getCoverage } from '../lib/coverage';
-import { mastheadLogo } from '../lib/mastheads';
-const SHOW = 18;
-const { wall } = await getCoverage();
-const tiles = (await Promise.all(wall.slice(0, SHOW + 6).map(async (w) => ({ ...w, logo: await mastheadLogo(w.m.key, 1.6) }))))
-  .filter((t) => t.logo).slice(0, SHOW);
+/* The mastheads our clients' research has run in, as an even grid of logo tiles. The order is
+   chosen by Robert (14 Dec 2026), not computed: Nine's four capital-city mastheads lead.
+   Four rows of six; phones show the first 12. A masthead with no logo file yet shows its name
+   (drop the file in src/assets/outlets/<key>.png and it switches to the logo). No counts. */
+import { MASTHEADS, mastheadLogo } from '../lib/mastheads';
+
+const GRID = [
+  'smh', 'the-age', 'brisbane-times', 'watoday', 'afr', 'the-australian',
+  'daily-telegraph', 'herald-sun', 'courier-mail', 'advertiser', 'west-australian', 'canberra-times',
+  'abc-news', 'news-com-au', '9news', '7news', 'sbs-news', 'news24',
+  'capital-brief', 'new-daily', 'realestate', 'the-nightly', 'daily-mail', 'aap',
+];
+const byKey = new Map(MASTHEADS.map((m) => [m.key, m]));
+const tiles = await Promise.all(GRID.map(async (key) => {
+  const m = byKey.get(key);
+  if (!m) throw new Error(`MastheadWall: no masthead "${key}" in lib/mastheads.ts`);
+  return { m, logo: await mastheadLogo(key, 1.6) };
+}));
 ---
 <section class="mw" aria-labelledby="mw-h">
   <div class="wrap">
     <h2 id="mw-h" class="mw-h">Our clients&rsquo; research has run in</h2>
     <ul class="mw-grid" role="list">
       {tiles.map((t) => (
-        <li class:list={{ sq: t.logo!.w / t.logo!.h < 2 }}><img src={t.logo!.src} width={t.logo!.w} height={t.logo!.h} alt={t.m.name} loading="lazy" /></li>
+        <li class:list={{ sq: t.logo ? t.logo.w / t.logo.h < 2 : false }}>
+          {t.logo
+            ? <img src={t.logo.src} width={t.logo.w} height={t.logo.h} alt={t.m.name} loading="lazy" />
+            : <span class="mw-name">{t.m.name}</span>}
+        </li>
       ))}
     </ul>
   </div>
 </section>
 <style>
-  .mw { padding: 56px 0 72px; }
+  .mw { padding: 56px 0 72px; position: relative; background: #fff; }
   .mw-h { font-family: var(--ui); font-weight: 600; font-size: 14px; text-align: center; color: var(--muted); letter-spacing: .02em; margin-bottom: 26px; }
   .mw-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: #E8E6DC; border: 1px solid #E8E6DC; border-radius: var(--radius); overflow: hidden; }
-  .mw-grid li { background: #fff; height: 96px; display: grid; place-items: center; padding: 0 18px; }
-  .mw-grid img { max-width: 100%; max-height: 26px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .2s, opacity .2s; }
+  .mw-grid li { background: #fff; height: 96px; display: grid; place-items: center; padding: 0 12px; text-align: center; }
+  .mw-grid img { max-width: 92%; max-height: 26px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .2s, opacity .2s; }
   .mw-grid li.sq img { max-height: 44px; }
   .mw-grid li:hover img { filter: none; opacity: 1; }
+  .mw-name { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -0.01em; color: #4A4A4A; }
   @media (max-width: 900px) { .mw-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 480px) { .mw-grid { grid-template-columns: repeat(2, 1fr); } .mw-grid li { height: 72px; } .mw-grid img { max-height: 20px; } .mw-grid li.sq img { max-height: 34px; } .mw-grid li:nth-child(n+13) { display: none; } }
+  @media (max-width: 480px) { .mw-grid { grid-template-columns: repeat(2, 1fr); } .mw-grid li { height: 72px; } .mw-grid img { max-height: 20px; } .mw-grid li.sq img { max-height: 34px; } .mw-grid li:nth-child(n+13) { display: none; } .mw-name { font-size: 16px; } }
 </style>

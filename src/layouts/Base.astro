@@ -46,9 +46,7 @@ const org = {
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@DigitalPRau" />
-    <Font cssVariable="--font-urbane" preload={[{ weight: 700 }]} />
-    <Font cssVariable="--font-martel" preload={[{ weight: 400 }]} />
-    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-urbane" preload={[{ weight: 700 }, { weight: 400 }]} />
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
     <slot name="head" />
     {live && (

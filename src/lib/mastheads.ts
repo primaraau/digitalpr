@@ -88,6 +88,7 @@ export const MASTHEADS: Masthead[] = [
   { key: 'aap', name: 'AAP', tier: 2, domains: ['aap.com.au'], names: ['aap', 'australian associated press', 'aap news', 'aapnews'], h: 14 },
 
   // Tier 3: syndicated regionals and trade titles (unlisted outlets land here too).
+  { key: 'new-daily', name: 'The New Daily', tier: 2, domains: ['thenewdaily.com.au'], names: ['the new daily', 'new daily', 'thenewdaily com au'], h: 16 },
   { key: 'news24', name: 'News24', tier: 3, domains: ['news24.com.au'], names: ['news24', 'news24 com au'], h: 18 },
   { key: 'mercury', name: 'The Mercury', tier: 3, domains: ['themercury.com.au'], names: ['the mercury', 'the mercury hobart', 'themercury com au'], h: 20 },
   { key: 'nt-news', name: 'NT News', tier: 3, domains: ['ntnews.com.au'], names: ['nt news', 'ntnews com au'], h: 16 },
