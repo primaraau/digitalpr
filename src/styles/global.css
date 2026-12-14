@@ -57,7 +57,8 @@ strong { font-weight: 700; }
 /* Section headings: two-tone, orange lead word(s), full stop in orange. */
 .kicker { display: inline-flex; align-items: center; gap: 10px; font-family: var(--ui); font-weight: 600; font-size: 14px; letter-spacing: .02em; margin-bottom: 18px; }
 .kicker img { width: 22px; height: 22px; }
-.h2 { font-size: clamp(36px, 5.6vw, 68px); }
+.h2 { font-size: clamp(36px, 5.6vw, 68px); font-weight: 600; letter-spacing: -0.02em; }
+.h2 .o, .h2 .w { font-weight: 300; } /* same pairing as the hero: Demi Bold with Light accents */
 .h3 { font-size: clamp(24px, 2.6vw, 32px); }
 .lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; max-width: 60ch; }
 .h2 + .lead { margin-top: 22px; }
