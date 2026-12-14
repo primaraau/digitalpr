@@ -1,0 +1,30 @@
+# Rebuild the site every morning, so the live ticker, masthead wall, latest coverage and client
+# cards pick up new placements without a manual deploy. The site is static: it reads Relay's
+# /api/releases and /api/release-pickups at BUILD time (src/lib/coverage.ts).
+#
+# Owner setup (once): Netlify > the digitalpr site > Site configuration > Build & deploy >
+# Build hooks > Add build hook (name "Daily coverage rebuild", branch main), copy its URL, then
+# GitHub > primaraau/digitalpr > Settings > Secrets and variables > Actions > New repository
+# secret, name NETLIFY_BUILD_HOOK_URL, value the hook URL. Until the secret exists this job does
+# nothing and passes.
+#
+# 20:00 UTC is 7:00 in Sydney under daylight saving (AEDT) and 6:00 outside it.
+name: Daily rebuild
+on:
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "NETLIFY_BUILD_HOOK_URL is not set; nothing to do (see the setup note in this file)."
+            exit 0
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK?trigger_title=Daily+coverage+rebuild"

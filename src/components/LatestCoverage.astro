@@ -1,0 +1,54 @@
+---
+/* The latest coverage board: the most recent stories, one per release, each with every masthead
+   that ran it (logos), the client and a link to the lead article. */
+import { getCoverage, shortDate } from '../lib/coverage';
+import { mastheadLogo, compareMastheads } from '../lib/mastheads';
+interface Props { n?: number }
+const { n = 8 } = Astro.props;
+const { placements } = await getCoverage();
+const byRelease = new Map<string, typeof placements>();
+for (const p of placements) byRelease.set(p.releaseId, [...(byRelease.get(p.releaseId) || []), p]);
+const rows = [];
+for (const [, list] of byRelease) {
+  const ranked = [...list].sort(compareMastheads);
+  const lead = ranked[0];
+  const newest = list.reduce((a, b) => (b.date > a.date ? b : a));
+  rows.push({ lead, date: newest.date, all: ranked, logos: await Promise.all(ranked.slice(0, 5).map((p) => mastheadLogo(p.m.key, 1.05))) });
+  if (rows.length >= n) break;
+}
+---
+<ol class="lc" role="list">
+  {rows.map((r) => (
+    <li class="lc-row">
+      <p class="lc-date">{shortDate(r.date)}</p>
+      <div class="lc-main">
+        <h3 class="lc-h">
+          {r.lead.url
+            ? <a href={r.lead.url} target="_blank" rel="noopener">{r.lead.headline}<span class="sr-only"> (opens in a new tab)</span></a>
+            : r.lead.headline}
+        </h3>
+        <p class="lc-client">Research for <strong>{r.lead.client}</strong></p>
+      </div>
+      <ul class="lc-ms" role="list" aria-label="Ran in">
+        {r.all.slice(0, 5).map((p, i) => (
+          <li>{r.logos[i] ? <img src={r.logos[i]!.src} width={r.logos[i]!.w} height={r.logos[i]!.h} alt={p.m.name} loading="lazy" /> : <span>{p.m.name}</span>}</li>
+        ))}
+        {r.all.length > 5 && <li class="lc-more">+{r.all.length - 5} more</li>}
+      </ul>
+    </li>
+  ))}
+</ol>
+<style>
+  .lc { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .lc-row { display: grid; grid-template-columns: 110px 1fr minmax(220px, 300px); gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .lc-date { margin: 0; font-family: var(--ui); font-size: 13px; color: var(--muted); }
+  .lc-h { font-size: 19px; line-height: 1.3; font-weight: 700; }
+  .lc-h a { text-decoration: none; background-image: linear-gradient(var(--orange), var(--orange)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .2s; }
+  .lc-h a:hover { background-size: 100% 2px; }
+  .lc-client { margin: 6px 0 0; font-family: var(--ui); font-size: 13.5px; color: var(--muted); }
+  .lc-client strong { color: var(--ink); font-weight: 600; }
+  .lc-ms { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: flex-end; font-family: var(--ui); font-size: 12.5px; font-weight: 600; }
+  .lc-ms img { height: auto; max-height: 18px; width: auto; }
+  .lc-more { color: var(--muted); font-weight: 400; }
+  @media (max-width: 860px) { .lc-row { grid-template-columns: 1fr; gap: 8px; } .lc-ms { justify-content: flex-start; } }
+</style>
