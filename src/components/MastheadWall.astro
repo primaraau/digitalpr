@@ -30,6 +30,7 @@ const tiles = await Promise.all(GRID.map(async (key) => {
         </li>
       ))}
     </ul>
+    <p class="mw-more"><a href="#latest">And so many more<span aria-hidden="true"> &darr;</span></a></p>
 </div>
 <style>
   /* Sits inside the hero, on top of its pixel glow. */
@@ -41,6 +42,9 @@ const tiles = await Promise.all(GRID.map(async (key) => {
   .mw-grid li.sq img { max-height: 44px; }
   .mw-grid li:hover img { filter: none; opacity: 1; }
   .mw-name { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -0.01em; color: #4A4A4A; }
+  .mw-more { text-align: center; margin: 22px 0 0; font-family: var(--ui); font-size: 15px; }
+  .mw-more a { color: var(--slate); text-decoration: none; border-bottom: 1.5px solid var(--orange); padding-bottom: 2px; }
+  .mw-more a:hover { color: var(--orange-ink); }
   @media (max-width: 900px) { .mw-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 480px) { .mw-grid { grid-template-columns: repeat(2, 1fr); } .mw-grid li { height: 72px; } .mw-grid img { max-height: 20px; } .mw-grid li.sq img { max-height: 34px; } .mw-grid li:nth-child(n+13) { display: none; } .mw-name { font-size: 16px; } }
 </style>
