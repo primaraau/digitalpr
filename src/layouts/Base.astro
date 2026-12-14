@@ -1,0 +1,87 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { SITE, ANALYTICS } from '../lib/site';
+
+interface Props { title: string; description: string; path?: string; noindex?: boolean }
+const { title, description, path = '/', noindex = false } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+const ogImage = new URL('/og.png', SITE.url).href;
+// One switch for search engines and analytics, as on primara.com.au: a build without
+// PUBLIC_SITE_LIVE=true is noindex and carries no tags, so a preview never pollutes either.
+const live = import.meta.env.PUBLIC_SITE_LIVE === 'true';
+const robots = noindex || !live ? 'noindex, nofollow' : 'index, follow';
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Digital PR',
+  url: SITE.url,
+  logo: new URL('/favicon-32.png', SITE.url).href,
+  telephone: SITE.phone,
+  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'North Sydney', addressRegion: 'NSW', postalCode: SITE.postcode, addressCountry: 'AU' },
+  parentOrganization: { '@type': 'Organization', name: 'Primara Research', url: 'https://www.primara.com.au' },
+  sameAs: [SITE.linkedin, SITE.x],
+};
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FE6632" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Digital PR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DigitalPRau" />
+    <Font cssVariable="--font-urbane" preload={[{ weight: 700 }]} />
+    <Font cssVariable="--font-martel" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-inter" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <slot name="head" />
+    {live && (
+      <script is:inline define:vars={{ gtm: ANALYTICS.gtm }}>
+        /* Deferred Google Tag Manager: loads on first interaction or 3.5 s after load, never in
+           the way of first paint. GTM replays the queued dataLayer, so page views still count.
+           Events: window.dprTrack(name, params) and any [data-track] click. */
+        (function (w, d) {
+          w.dataLayer = w.dataLayer || [];
+          w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          w.dprTrack = function (name, params) { w.dataLayer.push(Object.assign({ event: name }, params || {})); };
+          var done = false;
+          function load() {
+            if (done) return; done = true;
+            var s = d.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm;
+            d.head.appendChild(s);
+          }
+          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { w.addEventListener(e, load, { once: true, passive: true }); });
+          w.addEventListener('load', function () { setTimeout(load, 3500); });
+        })(window, document);
+      </script>
+    )}
+    <script is:inline>
+      // Clicks on [data-track] fire a dataLayer event (a no-op until GTM is live).
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest && e.target.closest('[data-track]');
+        if (el && window.dprTrack) window.dprTrack(el.getAttribute('data-track'), { cta_id: el.getAttribute('data-cta') || '' });
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

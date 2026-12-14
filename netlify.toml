@@ -1,0 +1,62 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# PUBLIC_SITE_LIVE=true is set in the Netlify UI for production only, at cutover.
+# Without it every page is noindex and no analytics load (see src/layouts/Base.astro).
+
+# ---- Redirects -------------------------------------------------------------
+# The Webflow site was one page plus /privacy-policy. Old short paths and anything
+# that might be linked from emails go somewhere useful rather than a 404.
+[[redirects]]
+  from = "/terms"
+  to = "/privacy-policy"
+  status = 301
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy-policy"
+  status = 301
+[[redirects]]
+  from = "/get-started"
+  to = "/#start"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/#start"
+  status = 301
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+
+# The bare netlify.app host must never be indexed or compete with the real domain.
+# Uncomment at cutover (after the custom domain is primary):
+# [[redirects]]
+#   from = "https://digitalpr.netlify.app/*"
+#   to = "https://www.digitalpr.com.au/:splat"
+#   status = 301
+#   force = true
+
+# ---- Headers ---------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "SAMEORIGIN"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Netlify-CDN-Cache-Control = "public, s-maxage=31536000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

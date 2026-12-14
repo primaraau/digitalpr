@@ -1,0 +1,164 @@
+---
+/*
+  The enquiry form. Plain HTML that works before any script runs; the script below sends it to
+  Clip's public lead endpoint (form_type 'digitalpr'), so the lead lands in the CRM with the
+  DigitalPR welcome email, SMS and nurture sequence, exactly as clip.primara.com.au/lead/digitalpr.
+
+  ?source=... on the page address is passed through as the CRM source (as Clip's own form does);
+  without it Clip files the lead as 'digitalpr-form'. UTM tags, gclid and the referrer go in the
+  note so the team can see where the lead came from.
+
+  If Clip cannot be reached or refuses, the visitor gets a prefilled email instead, so an
+  enquiry is never lost. The honeypot `_h` is hidden from people and filled by bots.
+*/
+import { CLIP_LEAD_API, BOOKING_URL, FALLBACK_EMAIL } from '../lib/site';
+
+const GOALS = [
+  { v: 'Media exposure and brand authority', label: 'Coverage in media my customers read' },
+  { v: 'Organic Google growth', label: 'Ranking higher on Google' },
+  { v: 'Increased LLM citations', label: 'Being cited by ChatGPT and AI search' },
+];
+---
+<form class="lf" id="lead-form" novalidate data-api={CLIP_LEAD_API} data-booking={BOOKING_URL} data-fallback={FALLBACK_EMAIL}>
+  <div class="lf-body">
+    <div class="lf-row">
+      <label class="lf-f"><span>Your name</span><input name="name" autocomplete="name" required maxlength="80" /></label>
+      <label class="lf-f"><span>Company</span><input name="company" autocomplete="organization" required maxlength="120" /></label>
+    </div>
+    <div class="lf-row">
+      <label class="lf-f"><span>Work email</span><input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+      <label class="lf-f"><span>Mobile</span><input name="phone" type="tel" autocomplete="tel" required maxlength="32" /></label>
+    </div>
+    <fieldset class="lf-goals">
+      <legend>What matters most? <em>Pick any</em></legend>
+      {GOALS.map((g) => (
+        <label class="lf-chip"><input type="checkbox" name="goals" value={g.v} /><span>{g.label}</span></label>
+      ))}
+    </fieldset>
+    <label class="lf-f"><span>Anything we should know? <em>Optional</em></span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+    <label class="lf-hp" aria-hidden="true">Leave this empty<input name="_h" tabindex="-1" autocomplete="off" /></label>
+    <p class="lf-err" role="alert" hidden></p>
+    <div class="lf-send">
+      <button class="btn" type="submit" data-cta="form-submit">Send<span class="arr" aria-hidden="true">&rarr;</span></button>
+      <p class="lf-note">We reply within one business day. Your details stay with us: <a href="/privacy-policy">privacy policy</a>.</p>
+    </div>
+  </div>
+  <div class="lf-done" hidden tabindex="-1">
+    <p class="lf-done-k">Got it</p>
+    <p class="lf-done-h">Thanks<span data-first></span>. We&rsquo;ll be in touch.</p>
+    <p>Want to skip the email back and forth? Pick a time for a 30 minute call.</p>
+    <a class="btn btn--ink" href={BOOKING_URL} target="_blank" rel="noopener" data-track="book_call" data-cta="form-done">Book a time<span class="sr-only"> (opens in a new tab)</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  if (form) {
+    const err = form.querySelector('.lf-err') as HTMLElement;
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s);
+    const isPhone = (s: string) => s.replace(/[^\d]/g, '').length >= 8;
+    const track = (n: string, p?: Record<string, unknown>) => (window as any).dprTrack?.(n, p);
+
+    const show = (msg: string) => { err.textContent = msg; err.hidden = !msg; };
+
+    function origin() {
+      const q = new URLSearchParams(location.search);
+      const bits = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid']
+        .filter((k) => q.get(k)).map((k) => k + '=' + q.get(k));
+      let ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).host : ''; } catch { /* none */ }
+      if (ref && ref !== location.host) bits.push('referrer=' + ref);
+      return 'Sent from digitalpr.com.au' + (bits.length ? ' (' + bits.join(', ') + ')' : '') + '.';
+    }
+
+    function mailto(d: Record<string, string>, goals: string[]) {
+      const body = [
+        'Name: ' + d.name, 'Company: ' + d.company, 'Email: ' + d.email, 'Mobile: ' + d.phone,
+        goals.length ? 'Interested in: ' + goals.join('; ') : '', d.message ? '\n' + d.message : '', '\n' + origin(),
+      ].filter(Boolean).join('\n');
+      return 'mailto:' + form!.dataset.fallback + '?subject=' + encodeURIComponent('Digital PR enquiry: ' + d.company) + '&body=' + encodeURIComponent(body);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      show('');
+      const fd = new FormData(form);
+      const d: Record<string, string> = {};
+      for (const k of ['name', 'company', 'email', 'phone', 'message', '_h']) d[k] = String(fd.get(k) || '').trim();
+      const goals = fd.getAll('goals').map(String);
+
+      const bad = !d.name ? ['name', 'Tell us your name.']
+        : !d.company ? ['company', 'Where do you work?']
+        : !isEmail(d.email) ? ['email', 'Check the email address.']
+        : !isPhone(d.phone) ? ['phone', 'A mobile we can reach you on, please.']
+        : null;
+      if (bad) { show(bad[1]); (form.elements.namedItem(bad[0]) as HTMLElement)?.focus(); return; }
+
+      btn.disabled = true; btn.firstChild!.textContent = 'Sending';
+      const source = new URLSearchParams(location.search).get('source');
+      const payload = {
+        form_type: 'digitalpr', source: source || null, _h: d._h,
+        name: d.name, email: d.email, company: d.company, phone: d.phone,
+        goals, message: [d.message, origin()].filter(Boolean).join('\n\n'),
+      };
+      let ok = false;
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 20000);
+        const res = await fetch(form.dataset.api!, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal, credentials: 'omit' });
+        clearTimeout(t);
+        const out = await res.json().catch(() => ({}));
+        ok = res.ok && !!out.success;
+        if (!ok && res.status === 400 && out.error) {
+          // Clip's own validation message (for example a bad email): let them fix it.
+          show(String(out.error).replace(/^\w/, (c) => c.toUpperCase()) + '.');
+          btn.disabled = false; btn.firstChild!.textContent = 'Send';
+          return;
+        }
+      } catch { ok = false; }
+
+      if (ok) {
+        track('lead_submit', { form: 'digitalpr' });
+        const first = d.name.split(/\s+/)[0];
+        (form.querySelector('[data-first]') as HTMLElement).textContent = first ? ', ' + first : '';
+        (form.querySelector('.lf-body') as HTMLElement).hidden = true;
+        const done = form.querySelector('.lf-done') as HTMLElement;
+        done.hidden = false; done.focus();
+        return;
+      }
+      // Never a dead end: open their email app with everything filled in.
+      track('lead_fallback', { form: 'digitalpr' });
+      show('Our form had a hiccup, so we’ve opened an email with your details. Just press send. Or call us on (02) 8089 1711.');
+      location.href = mailto(d, goals);
+      btn.disabled = false; btn.firstChild!.textContent = 'Send';
+    });
+  }
+</script>
+
+<style>
+  .lf { background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--ink); padding: clamp(22px, 3vw, 36px); font-family: var(--ui); }
+  .lf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lf-f { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+  .lf-f em, .lf-goals em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .lf input:not([type=checkbox]), .lf textarea { font: 400 16px/1.4 var(--ui); padding: 13px 14px; border: 1.5px solid #CFCDC2; border-radius: 6px; background: var(--paper); color: var(--ink); width: 100%; }
+  .lf input:focus, .lf textarea:focus { outline: none; border-color: var(--orange); background: #fff; box-shadow: 0 0 0 3px rgba(254,102,50,.18); }
+  .lf textarea { resize: vertical; }
+  .lf-goals { border: 0; padding: 0; margin: 4px 0 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .lf-goals legend { font-size: 14px; font-weight: 600; margin-bottom: 10px; padding: 0; }
+  .lf-chip { position: relative; cursor: pointer; }
+  .lf-chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .lf-chip span { display: inline-block; padding: 10px 14px; border: 1.5px solid #CFCDC2; border-radius: 999px; font-size: 14px; background: var(--paper); transition: background .12s, border-color .12s; }
+  .lf-chip input:checked + span { background: var(--yellow); border-color: var(--ink); }
+  .lf-chip input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .lf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lf-err { background: #FFF1EC; border-left: 4px solid var(--orange); padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .lf-send { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .lf-send .btn:disabled { opacity: .7; cursor: wait; transform: none; box-shadow: none; }
+  .lf-note { font-size: 13px; color: var(--muted); margin: 0; max-width: 34ch; }
+  .lf-done { outline: none; }
+  .lf-done-k { display: inline-block; background: var(--yellow); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+  .lf-done-h { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.15; margin: 12px 0 10px; }
+  .lf-done .btn { margin-top: 8px; }
+  @media (max-width: 560px) { .lf-row { grid-template-columns: 1fr; gap: 0; } }
+</style>

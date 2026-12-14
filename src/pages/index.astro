@@ -1,0 +1,370 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { MASTHEADS, COVERAGE, QUOTES, FAQS } from '../lib/content';
+import { SITE } from '../lib/site';
+
+import pointer from '../assets/pixel/pointer.svg';
+import clouds from '../assets/pixel/clouds.svg';
+import heartBubble from '../assets/pixel/heart-bubble.svg';
+import bolt from '../assets/pixel/bolt.svg';
+import comment from '../assets/pixel/comment.svg';
+import hourglass from '../assets/pixel/hourglass.svg';
+import megaphone from '../assets/pixel/megaphone.svg';
+import thumbsup from '../assets/pixel/thumbsup.svg';
+import heart from '../assets/pixel/heart.svg';
+import newspaper from '../assets/pixel/newspaper.svg';
+import cross from '../assets/pixel/cross.svg';
+import pointRight from '../assets/pixel/point-right.svg';
+import googleStars from '../assets/brand/google-five-star.png';
+import greenShelter from '../assets/work/green-shelter.png';
+import greenLogo from '../assets/work/green-logo.png';
+
+const title = 'Digital PR Agency Australia | Original Research, Real Coverage';
+const description = 'Digital PR built on original research, not stunt surveys. Coverage in the media your customers read, content for your own channels, and citations in Google and ChatGPT.';
+
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <Header />
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <img class="px px-clouds bob bob--slow" src={clouds.src} width="160" height="90" alt="" />
+      <img class="px px-pointer bob" src={pointer.src} width="200" height="290" alt="" />
+      <img class="px px-bolt bob bob--late" src={bolt.src} width="60" height="80" alt="" />
+      <img class="px px-heart bob bob--slow bob--late" src={heartBubble.src} width="150" height="140" alt="" />
+      <div class="wrap hero-in">
+        <p class="hero-eyebrow">Digital PR, powered by original research</p>
+        <h1 class="hero-h">Stories that <span class="hl">land.</span><br />Authority that <span class="hl">lasts.</span></h1>
+        <p class="hero-sub">Not stunt surveys. Real research that journalists run, that you publish on your own channels, and that gets your brand cited by <strong>Google</strong> and <strong>ChatGPT</strong>.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#start" data-track="get_started_click" data-cta="hero">Get started<span class="arr" aria-hidden="true">&rarr;</span></a>
+          <p class="btn-note">Free 30 minute call. No pitch deck.</p>
+        </div>
+        <figure class="hero-q">
+          <blockquote>&ldquo;{QUOTES.greenShort.text}&rdquo;</blockquote>
+          <figcaption><span>{QUOTES.greenShort.name}, {QUOTES.greenShort.role}</span><Image src={googleStars} alt="Five stars on Google" width={150} /></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Mastheads -->
+    <section class="logos" aria-labelledby="logos-h">
+      <div class="wrap">
+        <h2 id="logos-h" class="logos-h">Our clients&rsquo; research has run in</h2>
+        <ul class="logos-list" role="list">
+          {MASTHEADS.map((m) => <li><Image src={m.logo} alt={m.name} height={40} /></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- The problem -->
+    <section class="band band--cream" aria-labelledby="problem-h">
+      <div class="wrap">
+        <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />The problem</p>
+        <h2 id="problem-h" class="h2">Most digital PR <span class="o">is a stunt.</span></h2>
+        <p class="lead problem-lead">You&rsquo;ve seen it. A survey of 1,000 Australians on which streaming service their dog prefers, written to fit a headline someone thought of first. Journalists have seen it too.</p>
+        <div class="problem-grid">
+          <article class="pcard">
+            <img src={hourglass.src} alt="" width="54" height="70" />
+            <h3>It&rsquo;s slow</h3>
+            <p>Months of briefing and setup before a single story goes to media.</p>
+          </article>
+          <article class="pcard">
+            <img src={thumbsup.src} alt="" width="64" height="70" class="flip" />
+            <h3>It&rsquo;s off brand</h3>
+            <p>Stories built for clicks that you&rsquo;d never actually want your name on.</p>
+          </article>
+          <article class="pcard">
+            <img src={newspaper.src} alt="" width="70" height="70" />
+            <h3>It&rsquo;s gone tomorrow</h3>
+            <p>The &ldquo;research&rdquo; lives in one article. You don&rsquo;t host it, you can&rsquo;t reuse it, and nobody searches for it next month.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What you get -->
+    <section class="band" id="what" aria-labelledby="what-h">
+      <div class="wrap">
+        <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />What you get</p>
+        <h2 id="what-h" class="h2">One piece of research. <span class="o">Three ways it works.</span></h2>
+        <p class="lead">We find something genuinely new in the data about your market. Then we make it work everywhere it can.</p>
+        <ol class="layers" role="list">
+          <li class="layer layer--1">
+            <span class="layer-n">01</span>
+            <img class="layer-px" src={megaphone.src} alt="" width="110" height="90" />
+            <h3 class="h3">Earned media</h3>
+            <p>We pitch your research to the journalists who cover your market. Real coverage in mastheads your customers read, and the links from those mastheads that Google trusts most.</p>
+            <p class="layer-out">Credibility. Exposure. Backlinks.</p>
+          </li>
+          <li class="layer layer--2">
+            <span class="layer-n">02</span>
+            <img class="layer-px" src={pointRight.src} alt="" width="110" height="80" />
+            <h3 class="h3">Your own channels</h3>
+            <p>Every study becomes a page on your website, posts for LinkedIn, charts and short video. The research is yours, on your domain, working in your sales funnel long after the news cycle moves on.</p>
+            <p class="layer-out">Thought leadership. Engagement. Leads.</p>
+          </li>
+          <li class="layer layer--3">
+            <span class="layer-n">03</span>
+            <img class="layer-px" src={comment.src} alt="" width="100" height="90" />
+            <h3 class="h3">AI search</h3>
+            <p>ChatGPT, Google&rsquo;s AI Overviews and Perplexity answer with sources. Credible coverage plus data hosted on your own site is how you become one of them.</p>
+            <p class="layer-out">Mentions. Citations. Visibility.</p>
+          </li>
+        </ol>
+        <aside class="never">
+          <div class="never-h"><img src={heart.src} alt="" width="58" height="58" /><p>Never paid for a backlink. <span class="o">Never will.</span></p></div>
+          <p>Paid links are a shortcut that ends in a penalty. A link from a coffee blog in Austin adds nothing for an Australian business, and when the seller gets caught, your site pays. Every link we earn comes from a journalist choosing to cite your research.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="band band--paper" id="proof" aria-labelledby="proof-h">
+      <div class="wrap">
+        <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />Our work</p>
+        <h2 id="proof-h" class="h2">Proof beats <span class="o">promise.</span></h2>
+        <p class="lead">A few recent stories from our clients&rsquo; research. Every one started with data, not a headline.</p>
+        <ul class="cov" role="list">
+          {COVERAGE.map((c) => (
+            <li class="cov-card">
+              <div class="cov-top"><p class="cov-lede">{c.lede}</p></div>
+              <div class="cov-body">
+                <div class="cov-logo"><Image src={c.logo} alt={c.masthead} height={34} /></div>
+                <h3 class="cov-h"><a href={c.url} target="_blank" rel="noopener">{c.headline}<span class="sr-only"> (opens in a new tab)</span></a></h3>
+                <dl class="cov-dl">
+                  <div><dt>Reach</dt><dd>{c.reach}</dd></div>
+                  <div><dt>Also ran in</dt><dd>{c.pickups.join(', ')}</dd></div>
+                  <div><dt>The data</dt><dd><ul role="list">{c.points.map((p) => <li>{p}</li>)}</ul></dd></div>
+                </dl>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Case study -->
+    <section class="band band--cream" aria-labelledby="case-h">
+      <div class="wrap case">
+        <div class="case-copy">
+          <p class="case-tag">Case study</p>
+          <h2 id="case-h" class="h2 case-h">Helping Green.com.au <span class="o">generate more green.</span></h2>
+          <p class="lead">Green.com.au sells solar panels, inverters and batteries. They were already growing fast. Original research and a steady run of coverage kicked it into overdrive.</p>
+          <ul class="case-did" role="list">
+            <li>Extensive media placement through digital PR</li>
+            <li>Routinely published in tier one media</li>
+            <li>Three data pages built on green.com.au, earning links long after the news</li>
+          </ul>
+          <figure class="case-q">
+            <blockquote>&ldquo;{QUOTES.green.text}&rdquo;</blockquote>
+            <figcaption><Image src={greenLogo} alt="Green.com.au" height={34} />{QUOTES.green.name}, {QUOTES.green.role}</figcaption>
+          </figure>
+        </div>
+        <div class="case-img"><Image src={greenShelter} alt="A Green.com.au advertisement on a bus shelter: Power to burn your toast, not the planet." widths={[480, 760]} sizes="(max-width: 860px) 100vw, 420px" /></div>
+      </div>
+      <div class="wrap">
+        <figure class="quote-card">
+          <img src={comment.src} alt="" width="90" height="80" />
+          <blockquote>&ldquo;{QUOTES.airteam.text}&rdquo;</blockquote>
+          <figcaption>{QUOTES.airteam.name}, {QUOTES.airteam.role}<Image src={googleStars} alt="Five stars on Google" width={130} /></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="band" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />How it works</p>
+        <h2 id="how-h" class="h2">Four steps. <span class="o">No stunts.</span></h2>
+        <ol class="steps" role="list">
+          <li><span class="step-n">1</span><h3>We find your story in the data</h3><p>Public datasets, your own numbers, or a survey when it&rsquo;s worth running. Our analysts look for what&rsquo;s genuinely new about your market.</p></li>
+          <li><span class="step-n">2</span><h3>We write it and pitch it</h3><p>A release journalists can run, with the charts and the numbers checked. Our media team takes it to the reporters who cover your space.</p></li>
+          <li><span class="step-n">3</span><h3>It runs, and it&rsquo;s yours</h3><p>Coverage lands. You get the page for your site, the posts, the charts and the video, ready to use.</p></li>
+          <li><span class="step-n">4</span><h3>We show you what landed</h3><p>Every pickup, every link and how often AI search mentions you, in one place. Then we go again.</p></li>
+        </ol>
+        <div class="how-cta">
+          <a class="btn" href="#start" data-track="get_started_click" data-cta="how">Find your first story<span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="band band--cream" id="faqs" aria-labelledby="faqs-h">
+      <div class="wrap faqs">
+        <div>
+          <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />FAQs</p>
+          <h2 id="faqs-h" class="h2">We thought <span class="o">you&rsquo;d never ask.</span></h2>
+          <img class="faqs-px bob bob--slow" src={pointRight.src} alt="" width="150" height="110" />
+        </div>
+        <div class="faq-list">
+          {FAQS.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Get started -->
+    <section class="band band--orange start" id="start" aria-labelledby="start-h">
+      <div class="wrap start-in">
+        <div class="start-copy">
+          <h2 id="start-h" class="h2">Let&rsquo;s find <span class="w">your story.</span></h2>
+          <p class="lead">Tell us a little about your business. We&rsquo;ll come back with ideas specific to you, and the data behind them.</p>
+          <ol class="start-next" role="list">
+            <li><span><strong>We reply</strong> within one business day.</span></li>
+            <li><span><strong>A 30 minute call</strong> about your market and what you want to be known for.</span></li>
+            <li><span><strong>Story ideas</strong> from real data, before you sign anything.</span></li>
+          </ol>
+          <p class="start-call">Rather talk now? <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+        </div>
+        <LeadForm />
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) 0 clamp(60px, 8vw, 100px); text-align: center; background: radial-gradient(ellipse at 50% 120%, #FFE7DC 0%, rgba(255,255,255,0) 60%), #fff; }
+  .hero-in { position: relative; z-index: 1; max-width: 1160px; }
+  .hero-eyebrow { display: inline-block; font-family: var(--ui); font-weight: 600; font-size: 14px; background: var(--yellow); padding: 6px 12px; border-radius: 999px; margin-bottom: 26px; }
+  .hero-h { font-size: clamp(42px, 6.6vw, 88px); font-weight: 600; color: var(--orange); letter-spacing: -0.02em; line-height: 1.02; }
+  .hero-h .hl { color: var(--ink); font-weight: 800; }
+  .hero-sub { font-size: clamp(18px, 1.8vw, 22px); max-width: 40em; margin: 28px auto 34px; color: var(--slate); }
+  .hero-cta { display: flex; flex-direction: column; align-items: center; }
+  .hero-q { max-width: 760px; margin: 48px auto 0; font-size: 15px; color: var(--slate); }
+  .hero-q blockquote { margin: 0 0 12px; }
+  .hero-q figcaption { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--ui); font-weight: 600; font-size: 14px; }
+  .px { position: absolute; z-index: 0; pointer-events: none; }
+  .px-clouds { top: 40px; left: 12%; width: 150px; }
+  .px-pointer { top: 470px; left: 5%; width: 150px; }
+  .px-bolt { top: 50px; right: 16%; width: 50px; }
+  .px-heart { top: 520px; right: 5%; width: 140px; }
+  @media (max-width: 1240px) { .px-pointer { left: 1%; width: 110px; } .px-heart { right: 1%; width: 100px; } .px-clouds { left: 4%; } }
+  @media (max-width: 1080px) { .px-pointer, .px-heart { display: none; } }
+  @media (max-width: 820px) { .px-clouds { top: 14px; left: 3%; width: 84px; } .px-bolt { top: 14px; right: 5%; width: 36px; } }
+  @media (max-width: 480px) { .px-clouds, .px-bolt { display: none; } }
+
+  /* Mastheads */
+  .logos { padding: 40px 0 56px; border-top: 1px solid #EEECE4; }
+  .logos-h { font-family: var(--ui); font-weight: 600; font-size: 14px; text-align: center; color: var(--muted); margin-bottom: 24px; letter-spacing: .02em; }
+  .logos-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px 44px; }
+  .logos-list img { height: 30px; width: auto; filter: grayscale(1); opacity: .8; transition: filter .2s, opacity .2s; }
+  .logos-list li:hover img { filter: none; opacity: 1; }
+  @media (max-width: 560px) { .logos-list { gap: 18px 26px; } .logos-list img { height: 20px; } }
+
+  /* Problem */
+  .problem-lead { margin-top: 22px; }
+  .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
+  .pcard { background: #fff; border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); }
+  .pcard img { height: 62px; width: auto; margin-bottom: 20px; }
+  .pcard img.flip { transform: rotate(180deg); }
+  .pcard h3 { font-size: 26px; margin-bottom: 10px; }
+  .pcard p { font-size: 16px; color: var(--slate); }
+  @media (max-width: 860px) { .problem-grid { grid-template-columns: 1fr; } }
+
+  /* Layers */
+  .layers { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .layer { position: relative; border-radius: var(--radius); padding: 34px 30px 30px; border: 2px solid var(--ink); }
+  .layer--1 { background: var(--yellow); }
+  .layer--2 { background: #F1E2FE; }
+  .layer--3 { background: #DDFDF5; }
+  .layer-n { position: absolute; top: 22px; right: 24px; font-family: var(--display); font-weight: 800; font-size: 20px; }
+  .layer-px { height: 74px; width: auto; margin-bottom: 22px; }
+  .layer h3 { margin-bottom: 12px; }
+  .layer p { font-size: 16px; }
+  .layer-out { font-family: var(--display); font-weight: 700; font-size: 17px; margin-top: 16px; padding-top: 14px; border-top: 1.5px solid rgba(0,0,0,.18); }
+  @media (max-width: 960px) { .layers { grid-template-columns: 1fr; } }
+  .never { margin-top: 28px; background: var(--slate); color: #fff; border-radius: var(--radius); padding: 30px 34px; display: grid; grid-template-columns: minmax(360px, 1fr) 1.2fr; gap: 30px; align-items: center; }
+  .never-h { display: flex; align-items: center; gap: 18px; }
+  .never-h img { width: 64px; height: auto; flex: none; }
+  .never-h p { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; margin: 0; }
+  .never > p { color: rgba(255,255,255,.85); font-size: 16px; }
+  @media (max-width: 860px) { .never { grid-template-columns: 1fr; } }
+
+  /* Coverage */
+  .cov { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .cov-card { border-radius: var(--radius); overflow: hidden; background: var(--slate); color: #fff; display: flex; flex-direction: column; }
+  .cov-top { background: var(--orange); padding: 26px 24px; }
+  .cov-lede { margin: 0; background: #fff url('../assets/work/torn-paper.png') center / 100% 100% no-repeat; color: var(--ink); font-size: 14.5px; line-height: 1.5; padding: 18px 22px; text-align: center; }
+  .cov-body { padding: 24px 26px 28px; flex: 1; }
+  .cov-logo { display: inline-flex; background: #fff; border-radius: 6px; padding: 8px 14px; margin-bottom: 16px; }
+  .cov-logo img { height: 26px; width: auto; }
+  .cov-h { font-size: 21px; line-height: 1.25; margin-bottom: 18px; }
+  .cov-h a { text-decoration-color: var(--orange); text-underline-offset: 4px; }
+  .cov-h a:hover { color: var(--yellow); }
+  .cov-dl { margin: 0; font-family: var(--ui); font-size: 14px; display: grid; gap: 10px; }
+  .cov-dl div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+  .cov-dl dt { color: rgba(255,255,255,.6); }
+  .cov-dl dd { margin: 0; }
+  .cov-dl ul { margin: 0; padding: 0; list-style: none; }
+  .cov-dl li::before { content: '\25AA'; color: var(--orange); margin-right: 8px; }
+  @media (max-width: 860px) { .cov { grid-template-columns: 1fr; } }
+
+  /* Case study */
+  .case { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+  .case-tag { display: inline-block; background: var(--yellow); font-family: var(--ui); font-weight: 600; font-size: 13px; padding: 7px 14px; border-radius: 999px; }
+  .case-h { font-size: clamp(34px, 4.6vw, 56px); margin: 16px 0 20px; }
+  .case-did { list-style: none; padding: 0; margin: 24px 0; font-family: var(--ui); font-size: 15px; display: grid; gap: 10px; }
+  .case-did li { padding-left: 30px; position: relative; }
+  .case-did li::before { content: ''; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 4px; background: #5BEF5B; border: 1.5px solid var(--ink); }
+  .case-q { margin: 30px 0 0; border-left: 4px solid var(--orange); padding-left: 20px; }
+  .case-q blockquote { margin: 0 0 14px; font-size: 18px; }
+  .case-q figcaption { display: flex; align-items: center; gap: 14px; font-family: var(--ui); font-weight: 600; font-size: 14px; flex-wrap: wrap; }
+  .case-q figcaption img { height: 28px; width: auto; border-radius: 4px; }
+  .case-img img { border-radius: var(--radius); width: 100%; height: auto; }
+  @media (max-width: 860px) { .case { grid-template-columns: 1fr; } .case-img { max-width: 420px; } }
+  .quote-card { margin: 64px 0 0; background: #fff; border-radius: var(--radius); padding: 36px 40px; display: grid; grid-template-columns: 1fr auto; gap: 8px 30px; }
+  .quote-card img:first-child { grid-column: 2; grid-row: 1 / span 2; width: 84px; }
+  .quote-card blockquote { margin: 0; font-size: clamp(18px, 1.7vw, 22px); grid-column: 1; grid-row: 1; }
+  .quote-card figcaption { grid-column: 1; font-family: var(--display); font-weight: 700; font-size: 18px; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  @media (max-width: 640px) { .quote-card { grid-template-columns: 1fr; padding: 28px; } .quote-card img:first-child { grid-column: 1; grid-row: auto; width: 64px; } .quote-card blockquote, .quote-card figcaption { grid-row: auto; } }
+
+  /* Steps */
+  .steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .steps li { border-top: 3px solid var(--ink); padding-top: 22px; }
+  .step-n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--orange); color: #fff; font-family: var(--display); font-weight: 800; font-size: 20px; margin-bottom: 18px; }
+  .steps h3 { font-size: 22px; margin-bottom: 10px; }
+  .steps p { font-size: 15.5px; color: var(--slate); }
+  .how-cta { margin-top: 48px; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+  /* FAQs */
+  .faqs { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: start; }
+  .faqs-px { width: 130px; margin-top: 40px; }
+  .faq-list details { background: #fff; border-radius: var(--radius); margin-bottom: 12px; border: 1px solid var(--line); }
+  .faq-list summary { cursor: pointer; list-style: none; padding: 20px 56px 20px 24px; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.25; position: relative; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-family: var(--ui); font-size: 26px; color: var(--orange); }
+  .faq-list details[open] summary::after { content: '\2212'; }
+  .faq-list details p { padding: 0 24px 22px; margin: 0; font-size: 16px; color: var(--slate); }
+  @media (max-width: 860px) { .faqs { grid-template-columns: 1fr; gap: 28px; } .faqs-px { display: none; } }
+
+  /* Get started */
+  .start .h2 .w { color: #fff; }
+  .start-in { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; }
+  .start-copy .lead { margin-top: 20px; }
+  .start-next { list-style: none; padding: 0; margin: 30px 0; display: grid; gap: 14px; font-family: var(--ui); font-size: 16px; counter-reset: n; }
+  .start-next li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; align-items: baseline; }
+  .start-next li::before { content: counter(n); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); border: 1.5px solid var(--ink); font-weight: 700; font-size: 13px; }
+  .start-call { font-family: var(--ui); font-size: 16px; }
+  .start-call a { font-weight: 700; }
+  @media (max-width: 960px) { .start-in { grid-template-columns: 1fr; gap: 36px; } }
+</style>

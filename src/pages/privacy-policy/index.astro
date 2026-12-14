@@ -1,0 +1,64 @@
+---
+/*
+  Carried over from the Webflow site (effective 15 April 2025). Two additions are new copy awaiting
+  approval, marked NEW below: who handles enquiries now that the form feeds Primara's CRM, and
+  naming Google Analytics. Everything else is the original text, tidied.
+*/
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE } from '../../lib/site';
+---
+<Base title="Privacy policy | Digital PR" description="How Digital PR collects, uses and protects your personal information." path="/privacy-policy">
+  <Header home={false} />
+  <main id="main" class="legal">
+    <div class="wrap legal-in">
+      <h1>Our privacy policy</h1>
+      <p class="legal-date">Effective date: 15 April 2025. Updated December 2026.</p>
+      <p>This privacy policy explains how Digital PR Pty Ltd (&ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;), a Primara Research business, collects, uses and protects your personal information when you use our website, www.digitalpr.com.au.</p>
+
+      <h2>1. What we collect</h2>
+      <p>When you use our website or contact us, we may collect your:</p>
+      <ul><li>Name</li><li>Company</li><li>Email address</li><li>Phone number</li><li>Website address</li></ul>
+      <p>We also use cookies (small data files) and Google Analytics to understand how people use our site. These don&rsquo;t identify you personally. You can opt out of Google Analytics with Google&rsquo;s browser add-on, or block cookies in your browser settings.</p>
+
+      <h2>2. Sensitive information</h2>
+      <p>We don&rsquo;t usually collect sensitive personal information (like your health or beliefs). If we ever do, we&rsquo;ll only use it with your permission or where the law allows.</p>
+
+      <h2>3. How we collect information</h2>
+      <p>We collect information when you:</p>
+      <ul><li>Fill out a form on our website</li><li>Contact us directly</li><li>Interact with our website (for example, cookies)</li></ul>
+      <p>Sometimes we may receive your details from a third party. If that happens, we&rsquo;ll let you know.</p>
+
+      <h2>4. Why we collect it</h2>
+      <p>We collect your information so we can:</p>
+      <ul><li>Get in touch if you reach out to us, by email, phone or text message</li><li>Send you updates (if you&rsquo;ve opted in)</li><li>Improve our website experience</li></ul>
+      <p>You can unsubscribe from marketing emails at any time using the link in the message.</p>
+      <p>Enquiries sent through this website are handled by our team at Primara Research Pty Limited (ABN 37 685 701 857), which runs Digital PR, and are kept in its customer records system.</p>
+
+      <h2>5. How we protect your data</h2>
+      <p>We store your personal information securely and only keep it for as long as we need it (usually up to two years). Once we no longer need it, we delete or de-identify it.</p>
+
+      <h2>6. Access and updates</h2>
+      <p>You can ask to access or correct your personal information at any time. Just email us at the address below.</p>
+
+      <h2>7. Complaints</h2>
+      <p>If you&rsquo;re not happy with how we handle your information, contact us. We&rsquo;ll look into it and do our best to resolve the issue. If you&rsquo;re still not satisfied, you can contact the <a href="https://www.oaic.gov.au/">Office of the Australian Information Commissioner</a>.</p>
+
+      <h2>8. Overseas storage</h2>
+      <p>Some of your information may be stored overseas. We only work with providers in countries with strong privacy protections. However, they may not be required to follow Australian law, and we&rsquo;re not liable for how those providers handle your data.</p>
+
+      <h2>9. Contact us</h2>
+      <p>Got questions or concerns? Email us at <a href={'mailto:' + SITE.privacyEmail}>{SITE.privacyEmail}</a>.</p>
+    </div>
+  </main>
+  <Footer />
+</Base>
+<style>
+  .legal { background: var(--cream); padding: clamp(56px, 8vw, 100px) 0; }
+  .legal-in { max-width: 780px; }
+  .legal h1 { font-size: clamp(40px, 5vw, 60px); margin-bottom: 12px; }
+  .legal-date { font-family: var(--ui); font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+  .legal h2 { font-size: 24px; margin: 36px 0 12px; }
+  .legal ul { padding-left: 22px; margin: 0 0 1em; }
+</style>
