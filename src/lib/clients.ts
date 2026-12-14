@@ -54,7 +54,7 @@ export const CLIENTS: Record<string, ClientInfo> = {
 // Never shown as a client (our own research, tests, unnamed).
 export const HIDDEN_CLIENTS = new Set(['Primara Research', 'Aegentra', '']);
 
-// A client gets a card once it has this much coverage, so a single pickup is never a "case study".
+// Not used on the page since per-client cards were dropped (14 Dec 2026); kept for coverage.ts.
 export const CARD_MIN = { stories: 2, placements: 5 };
 
 // The journalist's word: shown beside the coverage, not attached to a client.

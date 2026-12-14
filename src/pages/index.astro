@@ -7,9 +7,8 @@ import LeadForm from '../components/LeadForm.astro';
 import Ticker from '../components/Ticker.astro';
 import MastheadWall from '../components/MastheadWall.astro';
 import LatestCoverage from '../components/LatestCoverage.astro';
-import ClientCards from '../components/ClientCards.astro';
+import Reviews from '../components/Reviews.astro';
 import { JOURNALIST_QUOTE } from '../lib/clients';
-import { getCoverage } from '../lib/coverage';
 import { COVERAGE, QUOTES, FAQS } from '../lib/content';
 import { SITE } from '../lib/site';
 
@@ -29,8 +28,6 @@ import googleStars from '../assets/brand/google-five-star.png';
 
 const title = 'Digital PR Agency Australia | Original Research, Real Coverage';
 const description = 'Digital PR built on original research, not stunt surveys. Coverage in the media your customers read, content for your own channels, and citations in Google and ChatGPT.';
-
-const { clients } = await getCoverage();
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -135,7 +132,7 @@ const faqSchema = {
         <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />Our work</p>
         <h2 id="proof-h" class="h2">Proof beats <span class="o">promise.</span></h2>
         <p class="lead">The latest stories from our clients&rsquo; research, straight from our distribution system. Every one started with data, not a headline.</p>
-        <div id="latest" class="latest"><LatestCoverage n={8} /></div>
+        <div id="latest" class="latest"><LatestCoverage n={10} /></div>
         <h3 class="fav-h">A few favourites</h3>
         <ul class="cov" role="list">
           {COVERAGE.map((c) => (
@@ -156,13 +153,12 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- Clients, live -->
-    <section class="band band--cream" id="clients" aria-labelledby="clients-h">
+    <!-- Reviews -->
+    <section class="band band--cream" id="reviews" aria-labelledby="reviews-h">
       <div class="wrap">
-        <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />Clients</p>
-        <h2 id="clients-h" class="h2">{clients.length} brands. <span class="o">Their own numbers.</span></h2>
-        <p class="lead">Every count below is live: the stories that ran, where they ran and how many mastheads picked them up.</p>
-        <div class="clients"><ClientCards /></div>
+        <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />Reviews</p>
+        <h2 id="reviews-h" class="h2">Don&rsquo;t take <span class="o">our word for it.</span></h2>
+        <div class="reviews"><Reviews /></div>
       </div>
     </section>
 
@@ -304,11 +300,11 @@ const faqSchema = {
   .cov-dl li::before { content: '\25AA'; color: var(--orange); margin-right: 8px; }
   @media (max-width: 860px) { .cov { grid-template-columns: 1fr; } }
 
-  /* Latest board, favourites, clients, journalist quote */
+  /* Latest board, favourites, reviews, journalist quote */
   .latest { margin-top: 44px; }
   .fav-h { font-size: 28px; margin: 72px 0 0; }
   .fav-h + .cov { margin-top: 24px; }
-  .clients { margin-top: 44px; }
+  .reviews { margin-top: 44px; }
   .jq { background: var(--ink); color: #fff; padding: clamp(56px, 8vw, 96px) 0; }
   .jq-in { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: start; max-width: 1000px; }
   .jq-in img { width: 84px; filter: invert(1); }

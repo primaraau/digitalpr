@@ -31,10 +31,10 @@ The form posts to Clip's existing public endpoint, `https://clip.primara.com.au/
 
 ## Live coverage
 
-The ticker under the header, the masthead wall and totals, the latest coverage board and the client cards are all built from Relay's public feeds at build time (`src/lib/coverage.ts`), joined on release id so every placement has its client. Nothing is fetched in the browser.
+The ticker under the header, the masthead wall and totals, and the latest coverage board are all built from Relay's public feeds at build time (`src/lib/coverage.ts`), joined on release id so every placement has its client. Nothing is fetched in the browser.
 
 - **Mastheads:** names, ranking and logos come from `src/lib/mastheads.ts` and `src/assets/outlets/`, copied from the primara.com.au repo so both sites agree. A new logo is a one-file drop in `src/assets/outlets/<key>.png`.
-- **Clients:** `src/lib/clients.ts` sets each client's shown name, sector and quote, keyed by Relay's client name. A client gets a card once it has 2 stories and 5 placements (`CARD_MIN`). A client missing from the list still counts in the totals but gets no card. Robert approved naming clients on this site (14 Dec 2026).
+- **Clients:** `src/lib/clients.ts` sets the name each client is shown under on the latest coverage board, keyed by Relay's client name, and holds the Google review quotes for the Reviews section. Robert approved naming clients on this site (14 Dec 2026). There are no per-client cards or counts: Robert dropped them (14 Dec 2026) so the site shows mastheads and the latest coverage, not a scorecard.
 - **Counting:** one placement is one masthead running one release. Aggregators and republishers are dropped. The wall shows the top 28 mastheads; the rest are counted in the note under it.
 - **Outage:** if Relay is down, the build uses the snapshots in `src/data/` (14 Dec 2026), so a deploy never fails or empties.
 - **Freshness:** `.github/workflows/daily-rebuild.yml` triggers a Netlify build every morning at 7:00 Sydney time. It needs the `NETLIFY_BUILD_HOOK_URL` secret (setup steps in the file).
@@ -49,7 +49,7 @@ GTM is DigitalPR's own container, `GTM-MBL77PC6`, deferred until first interacti
 
 ## Open before launch (needs Robert)
 
-1. **New copy awaiting approval:** everything on the home page except the testimonials and the coverage cards, plus the page title and meta description. Also the client sectors in `src/lib/clients.ts`, which were written from the client names.
+1. **New copy awaiting approval:** everything on the home page except the testimonials and the coverage cards, plus the page title and meta description.
 2. **Privacy policy:** two additions need approval: that enquiries are handled by Primara Research Pty Limited and kept in its customer records system, and naming Google Analytics. It still names Digital PR Pty Ltd as the business. Confirm that entity is right.
 3. **Airteam testimonial:** the old site credits Patrick Goffin, Executive Director. Confirm the name and title are current.
 4. **Address:** changed from Level 3, 201 Miller Street to Level 9, 15 Blue St, North Sydney 2060, to match primara.com.au and Clip's DigitalPR emails.
