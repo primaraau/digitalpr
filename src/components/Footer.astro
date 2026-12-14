@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../lib/site';
+import primaraWhite from '../assets/brand/primara-full-white.svg';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
@@ -8,6 +9,7 @@ const year = new Date().getFullYear();
       <div class="ftr-brand">
         <div class="ftr-logo"><svg viewBox="0 0 123 164" width="26" height="35" aria-hidden="true"><path fill="#fff" d="M81.8729 10.9841C71.2845 1.59333 58.5108 0 46.9215 0H0V61.3079H30.7499V86.4628H0V133.191H30.7499V86.4628H49.5157C58.9056 86.4628 72.8777 85.4617 83.4661 74.675C88.4571 69.4861 94.844 60.0953 94.844 43.316C94.844 34.1226 93.2508 20.953 81.8588 10.97L81.8729 10.9841ZM58.3135 56.3164C53.3224 61.1105 45.9345 61.3079 41.7471 61.3079H30.764V25.1549H41.1409C47.133 25.1549 53.7172 25.7471 58.3135 30.1463C61.3024 32.9382 63.3045 37.5349 63.3045 43.1327C63.3045 48.7305 61.1051 53.5246 58.3135 56.3164Z"/><path fill="#fff" d="M92.25 102.495H61.5001V133.247H92.25V102.495Z"/><path fill="#FE6632" d="M123 133.248H92.2501V164H123V133.248Z"/></svg><span>Digital PR</span></div>
         <p class="ftr-line">Real research. Real coverage.</p>
+        <a class="ftr-research" href={SITE.primara}><span>Research by</span><img src={primaraWhite.src} width="134" height="20" alt="Primara Research" /></a>
         <p><a href={SITE.phoneHref}>{SITE.phone}</a></p>
         <address>{SITE.street}<br />North Sydney NSW {SITE.postcode}</address>
       </div>
@@ -18,7 +20,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div class="ftr-bot">
-      <p>&copy; {year} Digital PR. Research by <a href={SITE.primara}>Primara Research</a>.</p>
+      <p>&copy; {year} Digital PR.</p>
       <a href="/privacy-policy">Privacy policy</a>
       <div class="ftr-soc">
         <a href={SITE.linkedin} aria-label="Digital PR on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
@@ -34,6 +36,9 @@ const year = new Date().getFullYear();
   .ftr-logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 24px; margin-bottom: 14px; }
   
   .ftr-line { color: rgba(255,255,255,.75); }
+  .ftr-research { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 22px; text-decoration: none; font-size: 13px; color: rgba(255,255,255,.75); }
+  .ftr-research img { height: 20px; width: auto; }
+  .ftr-research:hover span { color: #fff; }
   .ftr address { font-style: normal; color: rgba(255,255,255,.75); }
   .ftr-cta { max-width: 340px; }
   .ftr-h { font-family: var(--display); font-weight: 700; font-size: 26px; margin-bottom: 4px; }

@@ -40,7 +40,7 @@
 
   Logos: one file per masthead in src/assets/mastheads/, named by the entry's
   `key` (svg, png, webp or jpg). Adding a missing logo is a one-file drop: save
-  it as src/assets/mastheads/<key>.png (or .svg) and it shows on the next
+  it as src/assets/mastheads/<key>.webp (or .svg) and it shows on the next
   build; `h` below is its shown height on the list and board. With no file the
   masthead's name is set as text (the design's own fallback, 13px/600). Always
   the masthead's own colours, whole: never cropped or recoloured.

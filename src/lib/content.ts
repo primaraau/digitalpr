@@ -1,15 +1,15 @@
 // The page's evidence and answers, kept apart from the layout so they are easy to update.
 // Coverage cards are carried over from the Webflow site with their real story links.
-import nineTravel from '../assets/mastheads/nine-travel.png';
-import newscomau from '../assets/mastheads/newscomau.png';
-import realestate from '../assets/mastheads/realestate.png';
-import dailyMail from '../assets/mastheads/daily-mail.png';
-import afr from '../assets/mastheads/afr.png';
+import nineTravel from '../assets/mastheads/nine-travel.webp';
+import newscomau from '../assets/mastheads/newscomau.webp';
+import realestate from '../assets/mastheads/realestate.webp';
+import dailyMail from '../assets/mastheads/daily-mail.webp';
+import afr from '../assets/mastheads/afr.webp';
 import australian from '../assets/mastheads/the-australian.webp';
-import sevenNews from '../assets/mastheads/7news.png';
+import sevenNews from '../assets/mastheads/7news.webp';
 import nineNews from '../assets/mastheads/9news.webp';
 import canberra from '../assets/mastheads/canberra-times.webp';
-import heraldSun from '../assets/mastheads/herald-sun.png';
+import heraldSun from '../assets/mastheads/herald-sun.webp';
 
 export const MASTHEADS = [
   { name: 'Australian Financial Review', logo: afr },

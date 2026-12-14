@@ -24,6 +24,7 @@ import thumbsup from '../assets/pixel/thumbsup.svg';
 import heart from '../assets/pixel/heart.svg';
 import newspaper from '../assets/pixel/newspaper.svg';
 import cross from '../assets/pixel/cross.svg';
+import primaraLogo from '../assets/brand/primara-full.svg';
 import pointRight from '../assets/pixel/point-right.svg';
 
 const title = 'Digital PR Agency Australia | Original Research, Real Coverage';
@@ -175,6 +176,7 @@ const faqSchema = {
       <div class="wrap">
         <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />How it works</p>
         <h2 id="how-h" class="h2">Four steps. <span class="o">No stunts.</span></h2>
+        <p class="research-by"><span>Research by</span><img src={primaraLogo.src} width="148" height="22" alt="Primara Research" /></p>
         <ol class="steps" role="list">
           <li><span class="step-n">1</span><h3>We find your story in the data</h3><p>Public datasets, your own numbers, or a survey when it&rsquo;s worth running. The analysts at Primara Research look for what&rsquo;s genuinely new about your market.</p></li>
           <li><span class="step-n">2</span><h3>We write it and pitch it</h3><p>A release journalists can run, with the charts and the numbers checked. Our media team takes it to the reporters who cover your space.</p></li>
@@ -229,7 +231,7 @@ const faqSchema = {
 
 <style>
   /* Hero */
-  .hero { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) 0 clamp(60px, 8vw, 100px); text-align: center; background: url('../assets/brand/hero-pixels.png') center bottom / 1920px 768px no-repeat, #fff; image-rendering: pixelated; }
+  .hero { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) 0 clamp(60px, 8vw, 100px); text-align: center; background: url('../assets/brand/hero-pixels.webp') center bottom / 1920px 768px no-repeat, #fff; image-rendering: pixelated; }
   @media (max-width: 760px) { .hero { background-size: 1280px 512px; } }
   @media (max-width: 420px) { .hero-eyebrow { font-size: 12px; padding: 6px 10px; } }
   .hero-in { position: relative; z-index: 1; max-width: 1160px; }
@@ -281,7 +283,7 @@ const faqSchema = {
   .cov { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .cov-card { border-radius: var(--radius); overflow: hidden; background: var(--slate); color: #fff; display: flex; flex-direction: column; }
   .cov-top { background: var(--orange); padding: 26px 24px; }
-  .cov-lede { margin: 0; background: #fff url('../assets/work/torn-paper.png') center / 100% 100% no-repeat; color: var(--ink); font-size: 14.5px; line-height: 1.5; padding: 18px 22px; text-align: center; }
+  .cov-lede { margin: 0; background: #fff url('../assets/work/torn-paper.webp') center / 100% 100% no-repeat; color: var(--ink); font-size: 14.5px; line-height: 1.5; padding: 18px 22px; text-align: center; }
   .cov-body { padding: 24px 26px 28px; flex: 1; }
   .cov-logo { display: inline-flex; background: #fff; border-radius: 6px; padding: 8px 14px; margin-bottom: 16px; }
   .cov-logo img { height: 26px; width: auto; }
@@ -317,6 +319,8 @@ const faqSchema = {
   .steps h3 { font-size: 22px; margin-bottom: 10px; }
   .steps p { font-size: 15.5px; color: var(--slate); }
   .how-cta { margin-top: 48px; }
+  .research-by { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font-family: var(--ui); font-size: 14px; color: var(--muted); }
+  .research-by img { height: 22px; width: auto; }
   @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
 
