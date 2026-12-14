@@ -1,44 +1,32 @@
 ---
-/* Every masthead that has run our clients' research and has a logo file, best first, with the
-   live totals above it. Grows on its own as new mastheads run stories. */
-import { getCoverage, monthYear } from '../lib/coverage';
+/* The mastheads that have run our clients' research, as an even grid of logo tiles: the best 18
+   (national and capital-city first, lib/mastheads.ts), each logo fitted to the same box. Grows and
+   reorders on its own as new mastheads run stories. No counts: Robert, 14 Dec 2026. */
+import { getCoverage } from '../lib/coverage';
 import { mastheadLogo } from '../lib/mastheads';
-const { wall, totals } = await getCoverage();
-// The best 28 (national and capital-city first), so the wall reads as a list of names, not a mosaic.
-const SHOW = 28;
-const logos = (await Promise.all(wall.slice(0, SHOW).map(async (w) => ({ ...w, logo: await mastheadLogo(w.m.key, 1.3) })))).filter((l) => l.logo);
-const more = totals.mastheads - logos.length;
-const fmt = (n: number) => n.toLocaleString('en-AU');
+const SHOW = 18;
+const { wall } = await getCoverage();
+const tiles = (await Promise.all(wall.slice(0, SHOW + 6).map(async (w) => ({ ...w, logo: await mastheadLogo(w.m.key, 1.6) }))))
+  .filter((t) => t.logo).slice(0, SHOW);
 ---
 <section class="mw" aria-labelledby="mw-h">
   <div class="wrap">
-    <h2 id="mw-h" class="mw-h">Where our clients&rsquo; research has run since {monthYear(totals.since)}</h2>
-    <dl class="mw-stats">
-      <div><dt>Placements</dt><dd>{fmt(totals.placements)}</dd></div>
-      <div><dt>Mastheads</dt><dd>{fmt(totals.mastheads)}</dd></div>
-      <div><dt>Stories that ran</dt><dd>{fmt(totals.stories)}</dd></div>
-    </dl>
-    <ul class="mw-list" role="list">
-      {logos.map((l) => (
-        <li title={`${l.m.name}: ${l.count} ${l.count === 1 ? 'placement' : 'placements'}`}>
-          <img src={l.logo!.src} width={l.logo!.w} height={l.logo!.h} alt={l.m.name} loading="lazy" />
-        </li>
+    <h2 id="mw-h" class="mw-h">Our clients&rsquo; research has run in</h2>
+    <ul class="mw-grid" role="list">
+      {tiles.map((t) => (
+        <li class:list={{ sq: t.logo!.w / t.logo!.h < 2 }}><img src={t.logo!.src} width={t.logo!.w} height={t.logo!.h} alt={t.m.name} loading="lazy" /></li>
       ))}
     </ul>
-    <p class="mw-note">{more > 0 && <>And {more} more mastheads. </>}Counted live from our distribution system, updated every morning.</p>
   </div>
 </section>
 <style>
-  .mw { padding: 48px 0 60px; border-top: 1px solid #EEECE4; }
-  .mw-h { font-family: var(--ui); font-weight: 600; font-size: 14px; text-align: center; color: var(--muted); letter-spacing: .02em; margin-bottom: 22px; }
-  .mw-stats { display: flex; justify-content: center; gap: clamp(24px, 6vw, 72px); margin: 0 0 34px; flex-wrap: wrap; }
-  .mw-stats div { display: flex; flex-direction: column-reverse; align-items: center; }
-  .mw-stats dt { font-family: var(--ui); font-size: 13px; color: var(--muted); }
-  .mw-stats dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4.4vw, 52px); line-height: 1; color: var(--ink); }
-  .mw-stats div:first-child dd { color: var(--orange); }
-  .mw-list { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 38px; max-width: 1040px; }
-  .mw-list img { height: auto; max-height: 26px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
-  .mw-list li:hover img { filter: none; opacity: 1; }
-  .mw-note { text-align: center; font-family: var(--ui); font-size: 12.5px; color: var(--muted); margin-top: 26px; }
-  @media (max-width: 560px) { .mw-list { gap: 16px 24px; } .mw-list img { max-height: 22px; } }
+  .mw { padding: 56px 0 72px; }
+  .mw-h { font-family: var(--ui); font-weight: 600; font-size: 14px; text-align: center; color: var(--muted); letter-spacing: .02em; margin-bottom: 26px; }
+  .mw-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: #E8E6DC; border: 1px solid #E8E6DC; border-radius: var(--radius); overflow: hidden; }
+  .mw-grid li { background: #fff; height: 96px; display: grid; place-items: center; padding: 0 18px; }
+  .mw-grid img { max-width: 100%; max-height: 26px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .2s, opacity .2s; }
+  .mw-grid li.sq img { max-height: 44px; }
+  .mw-grid li:hover img { filter: none; opacity: 1; }
+  @media (max-width: 900px) { .mw-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 480px) { .mw-grid { grid-template-columns: repeat(2, 1fr); } .mw-grid li { height: 72px; } .mw-grid img { max-height: 20px; } .mw-grid li.sq img { max-height: 34px; } .mw-grid li:nth-child(n+13) { display: none; } }
 </style>

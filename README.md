@@ -31,11 +31,11 @@ The form posts to Clip's existing public endpoint, `https://clip.primara.com.au/
 
 ## Live coverage
 
-The ticker under the header, the masthead wall and totals, and the latest coverage board are all built from Relay's public feeds at build time (`src/lib/coverage.ts`), joined on release id so every placement has its client. Nothing is fetched in the browser.
+The ticker under the header, the masthead grid and the latest coverage board are all built from Relay's public feeds at build time (`src/lib/coverage.ts`), joined on release id so every placement has its client. Nothing is fetched in the browser.
 
 - **Mastheads:** names, ranking and logos come from `src/lib/mastheads.ts` and `src/assets/outlets/`, copied from the primara.com.au repo so both sites agree. A new logo is a one-file drop in `src/assets/outlets/<key>.png`.
 - **Clients:** `src/lib/clients.ts` sets the name each client is shown under on the latest coverage board, keyed by Relay's client name, and holds the Google review quotes for the Reviews section. Robert approved naming clients on this site (14 Dec 2026). There are no per-client cards or counts: Robert dropped them (14 Dec 2026) so the site shows mastheads and the latest coverage, not a scorecard.
-- **Counting:** one placement is one masthead running one release. Aggregators and republishers are dropped. The wall shows the top 28 mastheads; the rest are counted in the note under it.
+- **Counting:** one placement is one masthead running one release. Aggregators and republishers are dropped. The masthead grid shows the best 18 (12 on phones), with no counts on the page.
 - **Outage:** if Relay is down, the build uses the snapshots in `src/data/` (14 Dec 2026), so a deploy never fails or empties.
 - **Freshness:** `.github/workflows/daily-rebuild.yml` triggers a Netlify build every morning at 7:00 Sydney time. It needs the `NETLIFY_BUILD_HOOK_URL` secret (setup steps in the file).
 

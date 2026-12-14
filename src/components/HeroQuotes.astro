@@ -1,0 +1,67 @@
+---
+/* The hero's client quote, cycling through every Google review we hold (lib/content.ts and
+   lib/clients.ts). All quotes are in the HTML, stacked in one grid cell so the height never jumps;
+   the script fades to the next every 7 seconds. Dots let people pick one. It pauses while hovered
+   or focused, and under reduced motion it never moves on its own. Works with no JavaScript: the
+   first quote shows. */
+import { Image } from 'astro:assets';
+import googleStars from '../assets/brand/google-five-star.png';
+import { QUOTES } from '../lib/content';
+import { CLIENTS } from '../lib/clients';
+const quotes = [
+  { text: QUOTES.greenShort.text, who: QUOTES.greenShort.name, role: QUOTES.greenShort.role },
+  ...Object.values(CLIENTS).filter((c) => c.quote && !c.quote.who.startsWith('David Green')).map((c) => ({ text: c.quote!.text, who: c.quote!.who, role: c.quote!.role })),
+];
+---
+<div class="hq" data-hq>
+  <div class="hq-stack">
+    {quotes.map((q, i) => (
+      <figure class:list={['hq-q', { on: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
+        <blockquote>&ldquo;{q.text}&rdquo;</blockquote>
+        <figcaption>{q.who}, {q.role}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <Image src={googleStars} alt="Five stars on Google" width={150} class="hq-stars" />
+  {quotes.length > 1 && (
+    <div class="hq-dots" role="group" aria-label="Choose a review">
+      {quotes.map((q, i) => (
+        <button type="button" class:list={{ on: i === 0 }} aria-label={`Review from ${q.who}`} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+      ))}
+    </div>
+  )}
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-hq]')) {
+    const qs = [...root.querySelectorAll<HTMLElement>('.hq-q')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.hq-dots button')];
+    if (qs.length < 2) continue;
+    let i = 0, timer = 0, held = false;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = (n: number) => {
+      i = (n + qs.length) % qs.length;
+      qs.forEach((q, k) => { q.classList.toggle('on', k === i); if (k === i) q.removeAttribute('aria-hidden'); else q.setAttribute('aria-hidden', 'true'); });
+      dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-pressed', String(k === i)); });
+    };
+    const start = () => { if (still) return; clearInterval(timer); timer = window.setInterval(() => { if (!held && !document.hidden) show(i + 1); }, 7000); };
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); start(); }));
+    root.addEventListener('mouseenter', () => (held = true));
+    root.addEventListener('mouseleave', () => (held = false));
+    root.addEventListener('focusin', () => (held = true));
+    root.addEventListener('focusout', () => (held = false));
+    start();
+  }
+</script>
+<style>
+  .hq { max-width: 760px; margin: 48px auto 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .hq-stack { display: grid; width: 100%; }
+  .hq-q { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; font-size: 15px; color: var(--slate); display: flex; flex-direction: column; justify-content: center; }
+  .hq-q.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+  .hq-q blockquote { margin: 0 0 12px; }
+  .hq-q figcaption { font-family: var(--ui); font-weight: 600; font-size: 14px; color: var(--ink); }
+  .hq-stars { width: 150px; height: auto; }
+  .hq-dots { display: flex; gap: 6px; }
+  .hq-dots button { width: 24px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+  .hq-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #D3D0C4; transition: background .2s, transform .2s; }
+  .hq-dots button.on::before { background: var(--orange); transform: scale(1.25); }
+</style>

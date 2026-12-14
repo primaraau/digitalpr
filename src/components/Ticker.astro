@@ -33,20 +33,20 @@ for (const p of placements) {
   </div>
 )}
 <style>
-  .tk { display: flex; align-items: center; background: var(--ink); color: #fff; font-family: var(--ui); font-size: 13.5px; height: 44px; overflow: hidden; }
-  .tk-live { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 100%; background: var(--orange); color: var(--ink); font-weight: 700; z-index: 1; }
-  .tk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); animation: pulse 1.6s ease-in-out infinite; }
+  .tk { display: flex; align-items: center; background: #fff; color: var(--ink); font-family: var(--ui); font-size: 13.5px; height: 46px; overflow: hidden; border-top: 1px solid #EEECE4; border-bottom: 1px solid #EEECE4; }
+  .tk-live { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 100%; background: #fff; color: var(--ink); font-weight: 700; z-index: 1; border-right: 1px solid #EEECE4; }
+  .tk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
   .tk-win { overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
   .tk-row { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: tick 140s linear infinite; }
   .tk:hover .tk-row, .tk:focus-within .tk-row { animation-play-state: paused; }
   @keyframes tick { to { transform: translateX(-50%); } }
-  .tk li a { display: flex; align-items: center; gap: 10px; padding: 0 26px; white-space: nowrap; text-decoration: none; border-right: 1px solid rgba(255,255,255,.14); }
-  .tk li img { height: 15px; width: auto; background: #fff; padding: 3px 6px; border-radius: 3px; box-sizing: content-box; }
+  .tk li a { display: flex; align-items: center; gap: 10px; padding: 0 26px; white-space: nowrap; text-decoration: none; border-right: 1px solid #EEECE4; }
+  .tk li img { height: 15px; width: auto; }
   .tk li b { font-weight: 700; }
   .tk-h { max-width: 52ch; overflow: hidden; text-overflow: ellipsis; }
   .tk li a:hover .tk-h { text-decoration: underline; text-decoration-color: var(--orange); }
-  .tk-c { color: rgba(255,255,255,.6); }
+  .tk-c { color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .tk-row { animation: none; } .tk-win { overflow-x: auto; } }
   @media (max-width: 560px) { .tk-live { font-size: 12px; padding: 0 10px; } .tk-h { max-width: 34ch; } }
 </style>

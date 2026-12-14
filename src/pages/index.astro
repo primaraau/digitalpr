@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Ticker from '../components/Ticker.astro';
+import HeroQuotes from '../components/HeroQuotes.astro';
 import MastheadWall from '../components/MastheadWall.astro';
 import LatestCoverage from '../components/LatestCoverage.astro';
 import Reviews from '../components/Reviews.astro';
@@ -24,7 +25,6 @@ import heart from '../assets/pixel/heart.svg';
 import newspaper from '../assets/pixel/newspaper.svg';
 import cross from '../assets/pixel/cross.svg';
 import pointRight from '../assets/pixel/point-right.svg';
-import googleStars from '../assets/brand/google-five-star.png';
 
 const title = 'Digital PR Agency Australia | Original Research, Real Coverage';
 const description = 'Digital PR built on original research, not stunt surveys. Coverage in the media your customers read, content for your own channels, and citations in Google and ChatGPT.';
@@ -54,10 +54,7 @@ const faqSchema = {
           <a class="btn" href="#start" data-track="get_started_click" data-cta="hero">Get started<span class="arr" aria-hidden="true">&rarr;</span></a>
           <p class="btn-note">Free 30 minute call. No pitch deck.</p>
         </div>
-        <figure class="hero-q">
-          <blockquote>&ldquo;{QUOTES.greenShort.text}&rdquo;</blockquote>
-          <figcaption><span>{QUOTES.greenShort.name}, {QUOTES.greenShort.role}</span><Image src={googleStars} alt="Five stars on Google" width={150} /></figcaption>
-        </figure>
+        <HeroQuotes />
       </div>
     </section>
 
@@ -239,9 +236,6 @@ const faqSchema = {
   .hero-h .hl { color: var(--ink); font-weight: 800; }
   .hero-sub { font-size: clamp(18px, 1.8vw, 22px); max-width: 40em; margin: 28px auto 34px; color: var(--slate); }
   .hero-cta { display: flex; flex-direction: column; align-items: center; }
-  .hero-q { max-width: 760px; margin: 48px auto 0; font-size: 15px; color: var(--slate); }
-  .hero-q blockquote { margin: 0 0 12px; }
-  .hero-q figcaption { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--ui); font-weight: 600; font-size: 14px; }
   .px { position: absolute; z-index: 0; pointer-events: none; }
   .px-clouds { top: 40px; left: 12%; width: 150px; }
   .px-pointer { top: 470px; left: 5%; width: 150px; }
