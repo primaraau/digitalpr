@@ -89,8 +89,8 @@ export const FAQS = [
     a: 'A monthly plan, sized by how much research you want each month. You pay for research you can use, not hours or retainers for meetings, and it costs less than a traditional PR agency. We give you a number on the first call, once we know what you need.',
   },
   {
-    q: 'How long until we see results?',
-    a: 'Your first stories usually go to media within weeks of starting. Coverage and links build from there. Search and AI visibility take longer to move: most clients see a real difference in three to four months.',
+    q: 'How fast can we start?',
+    a: 'We can have your first story in market within a week of starting. Coverage and links build from there. Search and AI visibility take longer to move: most clients see a real difference in three to four months.',
   },
   {
     q: 'Do you guarantee coverage?',

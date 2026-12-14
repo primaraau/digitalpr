@@ -8,8 +8,6 @@ import Ticker from '../components/Ticker.astro';
 import HeroQuotes from '../components/HeroQuotes.astro';
 import MastheadWall from '../components/MastheadWall.astro';
 import LatestCoverage from '../components/LatestCoverage.astro';
-import Reviews from '../components/Reviews.astro';
-import { JOURNALIST_QUOTE } from '../lib/clients';
 import { COVERAGE, QUOTES, FAQS } from '../lib/content';
 import { SITE } from '../lib/site';
 
@@ -43,12 +41,12 @@ const faqSchema = {
 
     <!-- Hero -->
     <section class="hero">
-      <img class="px px-clouds bob bob--slow" src={clouds.src} width="160" height="90" alt="" />
-      <img class="px px-pointer bob" src={pointer.src} width="200" height="290" alt="" />
-      <img class="px px-bolt bob bob--late" src={bolt.src} width="60" height="80" alt="" />
-      <img class="px px-heart bob bob--slow bob--late" src={heartBubble.src} width="150" height="140" alt="" />
+      <span class="px px-clouds" data-depth="14"><img class="bob bob--slow" src={clouds.src} width="160" height="90" alt="" /></span>
+      <span class="px px-pointer" data-depth="26"><img class="bob tilt" src={pointer.src} width="200" height="290" alt="" /></span>
+      <span class="px px-bolt" data-depth="34"><img class="bob bob--late zap" src={bolt.src} width="60" height="80" alt="" /></span>
+      <span class="px px-heart" data-depth="20"><img class="bob bob--slow bob--late tilt tilt--r" src={heartBubble.src} width="150" height="140" alt="" /></span>
       <div class="wrap hero-in">
-        <p class="hero-eyebrow">Digital PR, with research by Primara Research</p>
+        <p class="hero-eyebrow">Get in market in a week</p>
         <h1 class="hero-h">Stories that <span class="hl">land.</span><br />Authority that <span class="hl">lasts.</span></h1>
         <p class="hero-sub">Not stunt surveys. Real research that journalists run, that you publish on your own channels, and that gets your brand cited by <strong>Google</strong> and <strong>ChatGPT</strong>.</p>
         <div class="hero-cta">
@@ -57,10 +55,9 @@ const faqSchema = {
         </div>
         <HeroQuotes />
       </div>
+      <div class="wrap"><MastheadWall /></div>
     </section>
 
-    <!-- Mastheads, live -->
-    <MastheadWall />
 
     <!-- The problem -->
     <section class="band band--cream" aria-labelledby="problem-h">
@@ -151,26 +148,6 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- Reviews -->
-    <section class="band band--cream" id="reviews" aria-labelledby="reviews-h">
-      <div class="wrap">
-        <p class="kicker"><img src={cross.src} alt="" width="22" height="22" />Reviews</p>
-        <h2 id="reviews-h" class="h2">Don&rsquo;t take <span class="o">our word for it.</span></h2>
-        <div class="reviews"><Reviews /></div>
-      </div>
-    </section>
-
-    <!-- The journalist's view -->
-    <section class="jq" aria-label="What a journalist said">
-      <div class="wrap jq-in">
-        <img src={comment.src} alt="" width="90" height="80" />
-        <figure>
-          <blockquote>&ldquo;{JOURNALIST_QUOTE.text}&rdquo;</blockquote>
-          <figcaption><strong>{JOURNALIST_QUOTE.who}</strong>, {JOURNALIST_QUOTE.role}</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <!-- How it works -->
     <section class="band" id="how" aria-labelledby="how-h">
       <div class="wrap">
@@ -229,9 +206,41 @@ const faqSchema = {
   <Footer />
 </Base>
 
+<script>
+  // Hero icons follow the mouse a little, each at its own depth (data-depth, in px), as on the
+  // Webflow site. Section icons give a small wiggle the first time they scroll into view.
+  // Nothing moves under reduced motion, and the parallax is off on touch screens.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero && !still && matchMedia('(hover: hover)').matches) {
+    const icons = [...hero.querySelectorAll<HTMLElement>('[data-depth]')];
+    let raf = 0;
+    hero.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        for (const el of icons) {
+          const d = Number(el.dataset.depth) || 16;
+          el.style.setProperty('--mx', `${(-x * d).toFixed(1)}px`);
+          el.style.setProperty('--my', `${(-y * d).toFixed(1)}px`);
+        }
+      });
+    });
+    hero.addEventListener('pointerleave', () => icons.forEach((el) => { el.style.setProperty('--mx', '0px'); el.style.setProperty('--my', '0px'); }));
+  }
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) { en.target.classList.add('wiggle'); io.unobserve(en.target); }
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.pcard > img, .layer-px, .never-h img, .kicker img').forEach((el) => io.observe(el));
+  }
+</script>
+
 <style>
   /* Hero */
-  .hero { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) 0 clamp(60px, 8vw, 100px); text-align: center; background: url('../assets/brand/hero-pixels.webp') center bottom / 1920px 768px no-repeat, #fff; image-rendering: pixelated; }
+  .hero { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) 0 clamp(64px, 8vw, 104px); text-align: center; background: url('../assets/brand/hero-pixels.webp') center bottom / 1920px 768px no-repeat, #fff; image-rendering: pixelated; }
   @media (max-width: 760px) { .hero { background-size: 1280px 512px; } }
   @media (max-width: 420px) { .hero-eyebrow { font-size: 12px; padding: 6px 10px; } }
   .hero-in { position: relative; z-index: 1; max-width: 1160px; }
@@ -240,7 +249,8 @@ const faqSchema = {
   .hero-h .hl { color: var(--ink); font-weight: 600; }
   .hero-sub { font-size: clamp(18px, 1.8vw, 22px); max-width: 40em; margin: 28px auto 34px; color: var(--slate); }
   .hero-cta { display: flex; flex-direction: column; align-items: center; }
-  .px { position: absolute; z-index: 0; pointer-events: none; }
+  .px { position: absolute; z-index: 0; pointer-events: none; transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+  .px img { width: 100%; height: auto; }
   .px-clouds { top: 40px; left: 12%; width: 150px; }
   .px-pointer { top: 470px; left: 5%; width: 150px; }
   .px-bolt { top: 50px; right: 16%; width: 50px; }
@@ -298,19 +308,10 @@ const faqSchema = {
   .cov-dl li::before { content: '\25AA'; color: var(--orange); margin-right: 8px; }
   @media (max-width: 860px) { .cov { grid-template-columns: 1fr; } }
 
-  /* Latest board, favourites, reviews, journalist quote */
+  /* Latest board and favourites */
   .latest { margin-top: 44px; }
   .fav-h { font-size: 28px; margin: 72px 0 0; }
   .fav-h + .cov { margin-top: 24px; }
-  .reviews { margin-top: 44px; }
-  .jq { background: var(--ink); color: #fff; padding: clamp(56px, 8vw, 96px) 0; }
-  .jq-in { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: start; max-width: 1000px; }
-  .jq-in img { width: 84px; filter: invert(1); }
-  .jq figure { margin: 0; }
-  .jq blockquote { margin: 0 0 18px; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.45; }
-  .jq figcaption { font-family: var(--ui); font-size: 15px; color: rgba(255,255,255,.75); }
-  .jq figcaption strong { color: #fff; }
-  @media (max-width: 640px) { .jq-in { grid-template-columns: 1fr; gap: 20px; } .jq-in img { width: 60px; } }
 
   /* Steps */
   .steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }

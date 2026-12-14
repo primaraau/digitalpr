@@ -7,10 +7,10 @@
 import { Image } from 'astro:assets';
 import googleStars from '../assets/brand/google-five-star.webp';
 import { QUOTES } from '../lib/content';
-import { CLIENTS } from '../lib/clients';
+import { CLIENTS, showQuote } from '../lib/clients';
 const quotes = [
   { text: QUOTES.greenShort.text, who: QUOTES.greenShort.name, role: QUOTES.greenShort.role },
-  ...Object.values(CLIENTS).filter((c) => c.quote && !c.quote.who.startsWith('David Green')).map((c) => ({ text: c.quote!.text, who: c.quote!.who, role: c.quote!.role })),
+  ...Object.values(CLIENTS).filter((c) => showQuote(c.quote) && !c.quote!.who.startsWith('David Green')).map((c) => ({ text: c.quote!.text, who: c.quote!.who, role: c.quote!.role })),
 ];
 ---
 <div class="hq" data-hq>

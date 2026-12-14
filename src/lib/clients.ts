@@ -51,14 +51,12 @@ export const CLIENTS: Record<string, ClientInfo> = {
   'Bheja.ai': { name: 'Bheja.ai', sector: 'AI' },
 };
 
+// Quotes that name Primara are never shown on DigitalPR (Robert, 14 Dec 2026).
+export const showQuote = (q?: { text: string }) => !!q && !/primara/i.test(q.text);
+
 // Never shown as a client (our own research, tests, unnamed).
 export const HIDDEN_CLIENTS = new Set(['Primara Research', 'Aegentra', '']);
 
 // Not used on the page since per-client cards were dropped (14 Dec 2026); kept for coverage.ts.
 export const CARD_MIN = { stories: 2, placements: 5 };
 
-// The journalist's word: shown beside the coverage, not attached to a client.
-export const JOURNALIST_QUOTE = {
-  text: 'This is a story I’ve been wanting to write since I started reporting on property. I thought people with young children, or who want to have children, were starting to leave Sydney due to housing affordability but it was a tricky trend to show. Thanks to Primara Research for the great analysis.',
-  who: 'Lucy Slade', role: 'Reporter, The Australian Financial Review',
-};
